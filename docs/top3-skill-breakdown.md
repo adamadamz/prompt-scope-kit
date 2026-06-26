@@ -67,6 +67,7 @@ Rules:
 | Area | Scope |
 |---|---|
 | Prompt structure | Task, context, business scope, in scope, out of scope, rules, output format |
+| Anchor prompts | Fixed first prompt for scope and direction, inherited by later segment prompts |
 | Token control | Concise context, tables, no filler |
 | Reuse policy | Existing components, installed deps, native APIs, mature packages first |
 | Standards | Apple, Alibaba, App Store, project conventions when relevant |
@@ -212,6 +213,7 @@ skills/wechat-mini-program-skill/
 | One skill owns one ecosystem | Prevents iOS, WeChat, web, and backend rules from mixing |
 | Put details in references | Keeps `SKILL.md` short and token-efficient |
 | Keep code reuse mandatory | Avoids rebuilding components, packages, or native platform features |
+| Use anchor prompts for repeated scope | Avoids copying the same total prompt into every segment |
 | Add loop gates only when needed | Prevents over-designed prompts |
 | Name every public skill with `-skill` | Keeps command usage predictable |
 
@@ -224,4 +226,3 @@ skills/wechat-mini-program-skill/
 | 3 | Add WeChat Mini Program skill | `wechat-mini-program-skill` |
 | 4 | Add WeChat Mini Game skill | `wechat-mini-game-skill` |
 | 5 | Add broader WeChat ecosystem skill only if needed | `wechat-ecosystem-skill` |
-

@@ -12,12 +12,13 @@
 4. [Current Skill](#4-current-skill)
 5. [iOS / Apple Ecosystem Scope](#5-ios--apple-ecosystem-scope)
 6. [Prompt Structure](#6-prompt-structure)
-7. [Loop Rules](#7-loop-rules)
-8. [Repository Structure](#8-repository-structure)
-9. [Installation](#9-installation)
-10. [Usage Examples](#10-usage-examples)
-11. [Roadmap](#11-roadmap)
-12. [License](#12-license)
+7. [Anchor Prompt Pattern](#7-anchor-prompt-pattern)
+8. [Loop Rules](#8-loop-rules)
+9. [Repository Structure](#9-repository-structure)
+10. [Installation](#10-installation)
+11. [Usage Examples](#11-usage-examples)
+12. [Roadmap](#12-roadmap)
+13. [License](#13-license)
 
 ## 1. What It Is
 
@@ -57,6 +58,7 @@ This kit enforces four decisions before writing the final prompt:
 | Avoid overdesign | Do not add frameworks, modules, or abstractions unless the task requires them |
 | Follow platform standards | Use Apple, Alibaba, App Store, or project standards when relevant |
 | Validate by stage | Each loop stage should have an output and a gate |
+| Use anchors for repeated scope | Define fixed scope once, then let later segment prompts inherit it |
 
 ## 4. Current Skill
 
@@ -135,6 +137,10 @@ Context:
 - [Only decision-relevant background.]
 - [Constraints.]
 
+Anchor:
+- Create new anchor: [anchor-name]
+- Or inherit anchor: [anchor-name]
+
 Business / technical scope:
 - Domain:
 - Target platform:
@@ -171,11 +177,54 @@ Acceptance criteria:
 - [...]
 ```
 
-## 7. Loop Rules
+## 7. Anchor Prompt Pattern
+
+For multi-step work, use one fixed anchor prompt and short segment prompts.
+
+### 7.1 First Prompt: Anchor
+
+```text
+Anchor: ios-faithflow-growth
+
+Fixed scope and direction:
+- Domain: iOS subscription app growth
+- Target platform: Native iOS, App Store, Apple Search Ads, StoreKit
+- User / buyer: Young Christian iOS users
+- Business goal: Validate trial and retention signal with small-budget ASA
+- In scope: ASO, CPP, onboarding, paywall, subscription trust, validation metrics
+- Out of scope: Android, WeChat, full backend, community platform, audio library
+- Required standards: Apple HIG, App Store Review Guidelines, StoreKit rules
+- Reuse rules: Prefer existing components, native Apple APIs, installed dependencies, and mature packages before custom work
+- Loop / validation rules: Each segment must define output and gate
+
+Use this anchor as fixed context for all follow-up segment prompts unless explicitly overridden.
+```
+
+### 7.2 Later Prompt: Segment
+
+```text
+Inherit anchor: ios-faithflow-growth.
+
+Segment task:
+Create the Apple Search Ads keyword testing prompt for the first validation loop.
+
+Output:
+Markdown with title, table of contents, keyword groups, CPP mapping, budget split, success gates, and stop conditions.
+```
+
+Chinese shorthand:
+
+```text
+沿用《ios-faithflow-growth》总提示词的固定范围和方向。本段只处理：Apple Search Ads 第一阶段关键词测试。
+```
+
+Create a new anchor only when the platform, business direction, user, standards, or validation logic changes.
+
+## 8. Loop Rules
 
 Use loop stages only when the task needs iteration. Keep loops explicit and gated.
 
-### 7.1 Product Validation Loop
+### 8.1 Product Validation Loop
 
 | Stage | Goal | Output | Gate |
 |---|---|---|---|
@@ -185,7 +234,7 @@ Use loop stages only when the task needs iteration. Keep loops explicit and gate
 | 4. Paywall | Test willingness to pay | Offer + trial hypothesis | Install-to-trial target |
 | 5. Retention | Prove habit | D1/D7 events | Retention threshold met |
 
-### 7.2 iOS Development Loop
+### 8.2 iOS Development Loop
 
 | Stage | Goal | Output | Gate |
 |---|---|---|---|
@@ -195,7 +244,7 @@ Use loop stages only when the task needs iteration. Keep loops explicit and gate
 | 4. Review | Check Apple/platform risk | Risk note | Review-safe behavior |
 | 5. Report | Summarize outcome | Files + verification | User can continue |
 
-## 8. Repository Structure
+## 9. Repository Structure
 
 Recommended structure:
 
@@ -218,7 +267,7 @@ skills/[domain]-skill/SKILL.md
 skills/[domain]-skill/references/[domain-scope].md
 ```
 
-## 9. Installation
+## 10. Installation
 
 For Codex local usage, place the skill under:
 
@@ -237,9 +286,9 @@ Expected installed layout:
 
 After installation, Codex can trigger the skill when the user asks to write, refine, split, or standardize prompts.
 
-## 10. Usage Examples
+## 11. Usage Examples
 
-### 10.1 iOS Market Research Prompt
+### 11.1 iOS Market Research Prompt
 
 ```text
 Use prompt-writer-skill to create a concise market research prompt for an iOS subscription app.
@@ -247,14 +296,14 @@ The scope is App Store, Apple Search Ads, onboarding, trial validation, and firs
 Output should be Markdown with a title, table of contents, tables, and a clear go/no-go verdict.
 ```
 
-### 10.2 iOS Development Prompt
+### 11.2 iOS Development Prompt
 
 ```text
 Use prompt-writer-skill to create an implementation prompt for a SwiftUI iOS app.
 The prompt must require reading existing project patterns first, reusing existing components and packages, following Apple HIG and StoreKit rules, and running targeted verification.
 ```
 
-### 10.3 Prompt Library Expansion
+### 11.3 Prompt Library Expansion
 
 ```text
 Use prompt-writer-skill to add a new business scope for WeChat Mini Programs.
@@ -262,7 +311,17 @@ Keep it separate from iOS rules.
 Define in-scope areas, out-of-scope areas, platform standards, reuse rules, loop stages, and acceptance gates.
 ```
 
-## 11. Roadmap
+### 11.4 Anchor + Segment Prompt
+
+```text
+Use prompt-writer-skill to create:
+1. A fixed anchor prompt for the FaithFlow iOS / App Store growth direction.
+2. Three segment prompts that inherit the anchor: ASO, onboarding, and paywall validation.
+
+Each segment prompt should use one-line anchor inheritance instead of repeating the full fixed scope.
+```
+
+## 12. Roadmap
 
 | Priority | Scope | Status |
 |---|---|---|
@@ -274,7 +333,7 @@ Define in-scope areas, out-of-scope areas, platform standards, reuse rules, loop
 | P2 | SaaS / web app scope | Planned |
 | P2 | App Store growth prompt library | Planned |
 
-## 12. License
+## 13. License
 
 This project is released under the:
 

@@ -1,6 +1,6 @@
 ---
 name: prompt-writer-skill
-description: Create concise, executable, domain-scoped prompts for product research, documents, design, code development, market analysis, and iterative AI workflows. Use when the user asks to write, refine, split, standardize, or turn an idea into a reusable prompt, prompt template, AI task brief, loop workflow, coding instruction, research instruction, staged validation prompt, or prompt-library entry. For iOS apps, App Store, Apple Search Ads, subscriptions, Swift, SwiftUI, StoreKit, widgets, notifications, and Apple ecosystem work, load the iOS Apple ecosystem reference.
+description: Create concise, executable, domain-scoped prompts for product research, documents, design, code development, market analysis, and iterative AI workflows. Use when the user asks to write, refine, split, standardize, or turn an idea into a reusable prompt, prompt template, anchor prompt, segment prompt, total prompt, inherited prompt, AI task brief, loop workflow, coding instruction, research instruction, staged validation prompt, or prompt-library entry. For iOS apps, App Store, Apple Search Ads, subscriptions, Swift, SwiftUI, StoreKit, widgets, notifications, and Apple ecosystem work, load the iOS Apple ecosystem reference.
 ---
 
 # Prompt Writer
@@ -16,6 +16,7 @@ Optimize for:
 - Reuse before custom work.
 - Concrete output format.
 - Explicit validation and stop conditions.
+- Reusable anchor prompts for multi-step work.
 
 ## Domain Scope First
 
@@ -42,6 +43,63 @@ Domain references:
 | iOS / Apple ecosystem | `references/ios-apple-ecosystem.md` | The prompt involves iOS apps, Swift, SwiftUI, App Store, Apple Search Ads, StoreKit, subscriptions, widgets, notifications, Apple review, or Apple platform growth |
 
 For future domains, add one reference file per scope, for example `references/wechat.md`, `references/wechat-mini-program.md`, or `references/wechat-mini-game.md`. Keep each scope narrow and do not mix unrelated platform rules in the main skill.
+
+## Anchor Prompt Pattern
+
+For multi-step work, write a fixed first prompt as the anchor. Later prompts should inherit that anchor by reference instead of copying the full scope every time.
+
+Use this when:
+
+- A project needs several prompt rounds.
+- The domain, direction, standards, and boundaries stay the same.
+- Only the stage task changes.
+- Repeating the full context would waste tokens.
+
+### Anchor Prompt
+
+The first prompt should define fixed scope and direction:
+
+```text
+Anchor: [anchor-name]
+
+Fixed scope and direction:
+- Domain:
+- Target platform:
+- User / buyer:
+- Business goal:
+- In scope:
+- Out of scope:
+- Required standards:
+- Reuse rules:
+- Loop / validation rules:
+
+Use this anchor as the fixed context for all follow-up segment prompts unless explicitly overridden.
+```
+
+### Segment Prompt
+
+Later prompts should only reference the anchor and state the concrete task:
+
+```text
+Inherit anchor: [anchor-name].
+
+Segment task:
+[Specific requirement for this stage.]
+
+Output:
+[Expected artifact.]
+
+Acceptance criteria:
+- [...]
+```
+
+Chinese shorthand is allowed:
+
+```text
+沿用《[anchor-name]》总提示词的固定范围和方向。本段只处理：[具体任务]。
+```
+
+Do not use anchor inheritance when the platform, business direction, audience, or standards have changed. In that case, create a new anchor.
 
 ## Prompt Writing Workflow
 
@@ -251,6 +309,10 @@ Context:
 - [Only decision-relevant background.]
 - [Constraints.]
 
+Anchor:
+- Create new anchor: [anchor-name]
+- Or inherit anchor: [anchor-name]
+
 Business / technical scope:
 - Domain:
 - Target platform:
@@ -284,6 +346,42 @@ Output format:
 
 Acceptance criteria:
 - [...]
+- [...]
+```
+
+## Anchor + Segment Template
+
+Use this for prompt libraries or staged work:
+
+```text
+Prompt 0 - Anchor:
+Anchor: [project-or-domain-anchor]
+
+Fixed scope and direction:
+- Domain:
+- Target platform:
+- User / buyer:
+- Business goal:
+- In scope:
+- Out of scope:
+- Required standards:
+- Reuse rules:
+- Loop / validation rules:
+
+For all later prompts, inherit this anchor unless a prompt explicitly creates a new anchor.
+```
+
+```text
+Prompt N - Segment:
+Inherit anchor: [project-or-domain-anchor].
+
+Segment task:
+[Specific work for this round.]
+
+Output:
+[Expected artifact.]
+
+Acceptance criteria:
 - [...]
 ```
 
@@ -323,6 +421,7 @@ Before returning a prompt, verify:
 
 - The task can be executed without extra interpretation.
 - The scope is narrow enough.
+- Multi-step prompts use an anchor instead of repeating the full fixed context.
 - The output format is explicit.
 - Reuse rules are included for coding tasks.
 - Standards are named only when relevant.
