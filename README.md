@@ -252,6 +252,7 @@ Recommended structure:
 prompt-scope-kit/
 ├── README.md
 ├── docs/
+│   ├── self-test-report.md
 │   └── top3-skill-breakdown.md
 └── skills/
     └── prompt-writer-skill/
