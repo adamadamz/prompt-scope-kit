@@ -1,5 +1,5 @@
 ---
-name: prompt-writer
+name: prompt-writer-skill
 description: Create concise, executable, domain-scoped prompts for product research, documents, design, code development, market analysis, and iterative AI workflows. Use when the user asks to write, refine, split, standardize, or turn an idea into a reusable prompt, prompt template, AI task brief, loop workflow, coding instruction, research instruction, staged validation prompt, or prompt-library entry. For iOS apps, App Store, Apple Search Ads, subscriptions, Swift, SwiftUI, StoreKit, widgets, notifications, and Apple ecosystem work, load the iOS Apple ecosystem reference.
 ---
 

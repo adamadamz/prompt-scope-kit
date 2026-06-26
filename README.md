@@ -63,7 +63,7 @@ This kit enforces four decisions before writing the final prompt:
 The first skill in this kit is:
 
 ```text
-prompt-writer
+prompt-writer-skill
 ```
 
 It creates concise, executable, domain-scoped prompts for:
@@ -79,7 +79,7 @@ It creates concise, executable, domain-scoped prompts for:
 Current local skill path:
 
 ```text
-~/.codex/skills/prompt-writer/SKILL.md
+~/.codex/skills/prompt-writer-skill/SKILL.md
 ```
 
 ## 5. iOS / Apple Ecosystem Scope
@@ -202,8 +202,10 @@ Recommended structure:
 ```text
 prompt-scope-kit/
 ├── README.md
+├── docs/
+│   └── top3-skill-breakdown.md
 └── skills/
-    └── prompt-writer/
+    └── prompt-writer-skill/
         ├── SKILL.md
         └── references/
             └── ios-apple-ecosystem.md
@@ -212,9 +214,8 @@ prompt-scope-kit/
 Future domains should be added as separate reference files, not mixed into the main skill.
 
 ```text
-skills/prompt-writer/references/wechat.md
-skills/prompt-writer/references/wechat-mini-program.md
-skills/prompt-writer/references/wechat-mini-game.md
+skills/[domain]-skill/SKILL.md
+skills/[domain]-skill/references/[domain-scope].md
 ```
 
 ## 9. Installation
@@ -222,13 +223,13 @@ skills/prompt-writer/references/wechat-mini-game.md
 For Codex local usage, place the skill under:
 
 ```text
-~/.codex/skills/prompt-writer/
+~/.codex/skills/prompt-writer-skill/
 ```
 
 Expected installed layout:
 
 ```text
-~/.codex/skills/prompt-writer/
+~/.codex/skills/prompt-writer-skill/
 ├── SKILL.md
 └── references/
     └── ios-apple-ecosystem.md
@@ -241,7 +242,7 @@ After installation, Codex can trigger the skill when the user asks to write, ref
 ### 10.1 iOS Market Research Prompt
 
 ```text
-Use prompt-writer to create a concise market research prompt for an iOS subscription app.
+Use prompt-writer-skill to create a concise market research prompt for an iOS subscription app.
 The scope is App Store, Apple Search Ads, onboarding, trial validation, and first-stage paid signal.
 Output should be Markdown with a title, table of contents, tables, and a clear go/no-go verdict.
 ```
@@ -249,14 +250,14 @@ Output should be Markdown with a title, table of contents, tables, and a clear g
 ### 10.2 iOS Development Prompt
 
 ```text
-Use prompt-writer to create an implementation prompt for a SwiftUI iOS app.
+Use prompt-writer-skill to create an implementation prompt for a SwiftUI iOS app.
 The prompt must require reading existing project patterns first, reusing existing components and packages, following Apple HIG and StoreKit rules, and running targeted verification.
 ```
 
 ### 10.3 Prompt Library Expansion
 
 ```text
-Use prompt-writer to add a new business scope for WeChat Mini Programs.
+Use prompt-writer-skill to add a new business scope for WeChat Mini Programs.
 Keep it separate from iOS rules.
 Define in-scope areas, out-of-scope areas, platform standards, reuse rules, loop stages, and acceptance gates.
 ```
@@ -265,11 +266,11 @@ Define in-scope areas, out-of-scope areas, platform standards, reuse rules, loop
 
 | Priority | Scope | Status |
 |---|---|---|
-| P0 | Core prompt writing skill | Done |
-| P0 | iOS / Apple ecosystem scope | Done |
-| P1 | WeChat development scope | Planned |
-| P1 | WeChat Mini Program scope | Planned |
-| P1 | WeChat Mini Game scope | Planned |
+| P0 | `prompt-writer-skill` | Done |
+| P0 | `ios-apple-skill` | Planned |
+| P1 | `wechat-mini-program-skill` | Planned |
+| P1 | `wechat-mini-game-skill` | Planned |
+| P1 | `wechat-ecosystem-skill` | Planned |
 | P2 | SaaS / web app scope | Planned |
 | P2 | App Store growth prompt library | Planned |
 
